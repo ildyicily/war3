@@ -1,0 +1,21 @@
+name: build-war3-exe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Build EXE
+      run: |
+        cl main.cpp /EHsc /O2 /link user32.lib
+
+    - name: Upload EXE
+      uses: actions/upload-artifact@v4
+      with:
+        name: War3Borderless
+        path: main.exe
