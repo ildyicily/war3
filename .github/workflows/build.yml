@@ -10,12 +10,15 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
+    - name: Install MinGW
+      run: choco install mingw -y
+
     - name: Build EXE
       run: |
-        cl main.cpp /EHsc /O2 /link user32.lib
+        g++ main.cpp -o War3Borderless.exe -mwindows
 
     - name: Upload EXE
       uses: actions/upload-artifact@v4
       with:
         name: War3Borderless
-        path: main.exe
+        path: War3Borderless.exe
